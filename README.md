@@ -1,30 +1,54 @@
-# Peinard
+<p>
+<a href="https://github.com/KillianHzr/peinard/releases/latest">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/banner-phone.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/banner.svg#still">
+    <source media="(max-width: 600px)" srcset="docs/banner-phone.svg">
+    <img src="docs/banner.svg" width="100%" alt="Peinard: low-latency voice chat for people under the same roof. The p lies down on its back, the other letters sit on it, and the whole word rocks.">
+  </picture>
+</a>
+</p>
 
-Low-latency private voice chat for people on the same local network.
+**You are in the next room, playing the same game, and your voice still goes through a server far away before it reaches the other headset. With Peinard it goes straight from one computer to the other, and never leaves the house.**
 
-Peinard is for when you sit in the same home (or office) and voice chat through the Internet adds a delay
-you can hear. One computer hosts, the others join with a code, and the audio flows **directly** between
-the computers — it never leaves your network.
+**[Download](https://github.com/KillianHzr/peinard/releases/latest)** for Windows and Linux. No account, no cloud.
 
-- **Direct audio**: WebRTC peer-to-peer on the LAN, no relay server, no account, no cloud.
-- **Tuned for delay**: Opus at 96 kb/s with 10 ms frames and a minimal receive buffer.
-- **Voice processing you are used to**: echo cancellation, noise suppression and automatic gain.
-- **Microphone controls**: a sensitivity threshold that cuts clicks and breathing while you are not
-  talking (it adds no delay), optional enhanced noise suppression (RNNoise), a microphone test and an
-  output volume.
-- **Push to talk**, optional, with any key or side mouse button; it works while a game has the focus.
-- **Chat** with text, links, photos, videos and files, and **shared notes**. Everything is kept on the
-  host computer, in a folder the host chooses, with an optional daily copy to another folder (for
-  example one synced by a cloud drive).
-- **Stays out of the way**: lives in the tray and does no drawing or measuring while hidden.
-- **Private by default**: only accepts local-network addresses, and joining requires an access code.
-- **Updates itself** from GitHub Releases.
-- English and French interface, following the system language.
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/call-dark.webp">
+    <img src="docs/call-light.webp" width="100%" alt="The app during a call: three people around a circle, their faces ringed in yellow while they talk, and the shared chat on the right">
+  </picture>
+</p>
 
+*Peinard* is what the French say when nothing is going to bother them for a while.
+
+## What it does
+
+- **Direct audio.** WebRTC from computer to computer on your network, no relay in between.
+- **Tuned for delay.** Opus at 96 kb/s in 10 ms frames, with a minimal receive buffer.
+- **Clean voices.** Echo cancellation, noise suppression and automatic gain, a sensitivity threshold that cuts
+  clicks and breathing, and stronger noise suppression (RNNoise) if you want it.
+- **Push to talk** with any key or side mouse button. It works while a game has the focus.
+- **Chat and shared notes**, with links, photos, videos and files. Everything stays on the host computer, in a
+  folder the host chooses, with a daily copy to another folder if you ask for one.
+- **Out of the way.** It lives in the tray, and does no drawing or measuring while hidden.
+- **Private.** It only accepts addresses of your own network, and joining takes an access code.
+- **Up to date.** It updates itself from GitHub Releases. In English and French.
+
+## Pick a face, or let it pick one for you
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/faces-phone.webp">
+    <img src="docs/faces.webp" width="100%" alt="The ten faces of the app: Braise the flame, Caillou the pebble, Bûche the log, Loupiote the firefly, Hou the owl, Chapeau the mushroom, Mousse the moss, Fanal the lantern, Quart the mug and Piquant the hedgehog">
+  </picture>
+</p>
+
+Ten characters you might meet around a campfire, drawn in code (`src/renderer/src/avatars.ts`).
 
 ## Install
 
-Download the latest installer from the [Releases page](https://github.com/KillianHzr/duo/releases/latest):
+Download the latest installer from the [Releases page](https://github.com/KillianHzr/peinard/releases/latest):
 
 - **Windows**: `Peinard-<version>-win-x64.exe`. The app is not code-signed yet, so Windows SmartScreen shows a
   warning: choose *More info → Run anyway*.
@@ -42,7 +66,7 @@ trusts, is in preparation.
 2. On the other computers, open Peinard, choose **Join someone** and type the code. Peinard finds the host by
    itself; if it does not, type the host's address (for example `192.168.1.16`).
 
-Wired headsets (or 2.4 GHz dongles) keep the delay low; Bluetooth headsets add 150–250 ms on their own.
+Wired headsets (or 2.4 GHz dongles) keep the delay low; Bluetooth headsets add 150 to 250 ms on their own.
 *Settings → Show delay measurements* displays the real figures during a call.
 
 ## How it works
@@ -57,14 +81,14 @@ Wired headsets (or 2.4 GHz dongles) keep the delay low; Bluetooth headsets add 1
                           (direct)
 ```
 
-- `src/server/` — the host's server: UDP discovery, access code, WebRTC signaling, chat and notes over
+- `src/server/`: the host's server: UDP discovery, access code, WebRTC signaling, chat and notes over
   WebSocket, media files over HTTP (port 47800, TCP and UDP). It runs inside the app in host mode, or
   standalone with `npm run server`. `store.ts` keeps messages, notes and media as plain files.
-- `src/main/` — Electron main process: window, tray, discovery, hosting, backup, push-to-talk key,
+- `src/main/`: Electron main process: window, tray, discovery, hosting, backup, push-to-talk key,
   auto-update.
-- `src/renderer/` — React interface, the voice engine (`voice.ts`, Opus tuning in `sdp.ts`,
+- `src/renderer/`: React interface, the voice engine (`voice.ts`, Opus tuning in `sdp.ts`,
   microphone gate in `public/gate-processor.js`), chat and notes (`space.ts`).
-- `src/shared/protocol.ts` — messages exchanged between app and server.
+- `src/shared/protocol.ts`: messages exchanged between app and server.
 
 ## Develop
 

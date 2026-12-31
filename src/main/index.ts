@@ -400,7 +400,7 @@ function registerIpc(): void {
   ipcMain.handle('duo:link-preview', (_event, url: unknown) => linkPreview(url))
 
   ipcMain.on('duo:open-releases', () => {
-    void shell.openExternal('https://github.com/KillianHzr/duo/releases/latest')
+    void shell.openExternal('https://github.com/KillianHzr/peinard/releases/latest')
   })
   ipcMain.on('duo:install-update', () => {
     quitting = true

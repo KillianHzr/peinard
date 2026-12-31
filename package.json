@@ -5,10 +5,10 @@
   "description": "Low-latency private voice chat for your local network",
   "author": "KillianHzr",
   "license": "MIT",
-  "homepage": "https://github.com/KillianHzr/duo",
+  "homepage": "https://github.com/KillianHzr/peinard",
   "repository": {
     "type": "git",
-    "url": "https://github.com/KillianHzr/duo.git"
+    "url": "https://github.com/KillianHzr/peinard.git"
   },
   "main": "out/main/index.js",
   "scripts": {
@@ -47,7 +47,7 @@
     "publish": {
       "provider": "github",
       "owner": "KillianHzr",
-      "repo": "duo",
+      "repo": "peinard",
       "releaseType": "release"
     },
     "win": {

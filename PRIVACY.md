@@ -57,4 +57,4 @@ watch the keyboard or the mouse.
 
 ## Contact
 
-Questions about this policy: open an issue at https://github.com/KillianHzr/duo/issues.
+Questions about this policy: open an issue at https://github.com/KillianHzr/peinard/issues.
